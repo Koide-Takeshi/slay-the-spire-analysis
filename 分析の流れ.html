@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>分析の流れ</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <div class="brand">Slay the Spire カード魅力分析</div>
+      <div class="nav-links">
+        <a href="index.html">概要</a>
+        <a href="process.html">方針の変化</a>
+        <a href="分析の流れ.html">分析の流れ</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="kicker">docs/分析の流れ.md のHTML版</p>
+        <h1>分析の流れ</h1>
+        <p class="lead">
+          いきなり独自スコアを作るのではなく、データ確認、基本集計、可視化、対象の絞り込み、ズレの分析、追加データ設計へ進めました。
+        </p>
+      </div>
+      <aside class="hero-panel">
+        <h3>3つのフェーズ</h3>
+        <div class="inline-list">
+          <span class="pill">データ理解</span>
+          <span class="pill">カード魅力分析</span>
+          <span class="pill">ログ設計</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section">
+      <div class="timeline">
+        <article class="timeline-item">
+          <div class="step-label">Step 1</div>
+          <div>
+            <h3>データを眺める</h3>
+            <p>JSONデータを1件表示し、どんなキーがあるかを確認しました。`floor_reached`, `victory`, `playtime`, `master_deck`, `relics` などの意味を確認します。</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="step-label">Step 2</div>
+          <div>
+            <h3>基本集計をする</h3>
+            <p>キャラクター別ラン数、平均到達階層、勝率、アセンション別の平均到達階層を確認しました。</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="step-label">Step 3</div>
+          <div>
+            <h3>グラフで見る</h3>
+            <p>到達階層のヒストグラム、キャラクター別平均到達階層、アセンション別勝率を可視化しました。</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="step-label">Step 4</div>
+          <div>
+            <h3>THE_SILENT のレアカードに絞る</h3>
+            <p>全キャラクター・全カードではなく、魅力を見るのに適した対象として THE_SILENT のレアカードに絞りました。</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="step-label">Step 5</div>
+          <div>
+            <h3>提示時採用率と結果のズレを見る</h3>
+            <p>カード報酬で提示された回数と選ばれた回数から提示時採用率を計算し、勝率・到達階層とのズレを見ました。</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="step-label">Step 6</div>
+          <div>
+            <h3>レアカード体験スコアを試作する</h3>
+            <p>提示時採用率・勝率・平均到達階層を正規化し、期待と結果のズレを可視化しました。このスコアはランキングではなく、追加確認の候補を見つける道具です。</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="step-label">Step 7</div>
+          <div>
+            <h3>実サービスなら集めたいデータを考える</h3>
+            <p>公開データでは見えなかった継続率や再挑戦率は、実サービスなら追加ログとして設計する必要があります。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>関連する出力</h2>
+      <div class="grid-3">
+        <figure class="image-frame">
+          <img src="assets/images/charts/02_floor_reached_histogram.png" alt="到達階層のヒストグラム" loading="lazy">
+          <figcaption class="caption">到達階層の分布</figcaption>
+        </figure>
+        <figure class="image-frame">
+          <img src="assets/images/charts/03_rare_card_pick_rate.png" alt="レアカードの提示時採用率" loading="lazy">
+          <figcaption class="caption">レアカードの提示時採用率</figcaption>
+        </figure>
+        <figure class="image-frame">
+          <img src="assets/images/charts/05_rare_card_gap.png" alt="期待と結果のズレ" loading="lazy">
+          <figcaption class="caption">期待と結果のズレ</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    元ファイル: docs/分析の流れ.md
+  </footer>
+</body>
+</html>

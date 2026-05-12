@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>分析方針がどう変わったか</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <div class="brand">Slay the Spire カード魅力分析</div>
+      <div class="nav-links">
+        <a href="index.html">概要</a>
+        <a href="process.html">方針の変化</a>
+        <a href="分析の流れ.html">分析の流れ</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="kicker">docs/PROCESS.md のHTML版</p>
+        <h1>分析方針がどう変わったか</h1>
+        <p class="lead">
+          完成した結果だけでなく、迷い、方針転換、AIとの役割分担も含めた記録です。
+          このプロジェクトでは、最初の問いを公開データで答えられる形に修正していきました。
+        </p>
+      </div>
+      <aside class="hero-panel">
+        <h3>このページの役割</h3>
+        <p class="muted">採用担当や面接官が、分析の結論だけでなく、どう考えを変えたかを追える補助ページです。</p>
+      </aside>
+    </section>
+
+    <section class="section">
+      <h2>問いがどう変わったか</h2>
+      <div class="timeline">
+        <article class="timeline-item">
+          <div class="step-label">最初の問い</div>
+          <div>
+            <h3>ユーザーがゲームを楽しんでいるかを、公開データから測れないか</h3>
+            <p>楽しさは継続や再挑戦に表れると考え、継続率や再挑戦率を指標として使えないかを検討しました。</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="step-label">限界</div>
+          <div>
+            <h3>ユーザー単位の継続情報は見えない</h3>
+            <p>プレイ単位の情報は詳しいものの、同一ユーザーの追跡や主観満足度は公開データには含まれていませんでした。</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="step-label">方針転換</div>
+          <div>
+            <h3>カードの魅力なら考えられるのではないか</h3>
+            <p>カード提示時に選ばれやすいが、勝率は伸びないカードがある。採用率と勝率のズレから、ユーザーがそのカードに感じている魅力を考えられないか、という問いに変えました。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>最終的な分析軸</h2>
+      <div class="grid-3">
+        <div class="card"><h3>期待</h3><p>提示時採用率。カード報酬で提示されたとき、どれくらい選ばれたか。</p></div>
+        <div class="card"><h3>結果</h3><p>勝率・平均到達階層。選ばれたランがどのような結果になったか。</p></div>
+        <div class="card"><h3>ズレ</h3><p>カードの魅力や改善候補を考える手がかり。</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>AIと自分の役割</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>役割</th><th>内容</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>AIが補助したこと</td>
+              <td>Pythonコードのたたき台作成、Notebook化、集計処理、グラフ作成、Markdownレポートの初稿、README構成の整理。</td>
+            </tr>
+            <tr>
+              <td>自分が判断したこと</td>
+              <td>楽しさは公開データでは直接測れないと整理する、THE_SILENTに絞る、レアカードに絞る、提示時採用率を見る、最終テーマを期待と結果のズレに置く。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">AIは試行錯誤のサイクルを速める補助役として使い、問いや指標の判断は自分で行いました。</p>
+    </section>
+
+    <section class="section">
+      <h2>主な判断ポイント</h2>
+      <div class="grid-2">
+        <article class="card">
+          <h3>レアカードに絞った理由</h3>
+          <p>全カードを対象にすると、多くのプレイに自然に入る定番カードがノイズになりやすいです。レアカードは提示されたときの「選びたい」という判断が魅力として表れやすいと判断しました。</p>
+        </article>
+        <article class="card">
+          <h3>提示時採用率を使った理由</h3>
+          <p>カードによって提示される回数に差があるため、単純な採用回数では公平に比較できません。「提示されたときに選ばれた割合」を見ることで期待を考えやすくなります。</p>
+        </article>
+        <article class="card">
+          <h3>ズレを軸にした理由</h3>
+          <p>勝率だけを見ると強いカードランキングになります。選びたいと思われているかと、選んだ後の結果が良いかを分けることで、魅力と実力のズレを見つけます。</p>
+        </article>
+        <article class="card">
+          <h3>最小ログに絞った理由</h3>
+          <p>当初は網羅的なイベントログ一覧を考えていましたが、目的に対して過剰でした。楽しさに近づくために必要なログだけに絞りました。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>この分析の限界</h2>
+      <div class="callout">
+        <p>レアカードはサンプル数が少なく、勝率や平均到達階層の小さな差は大きくブレる可能性があります。</p>
+        <p>レアカード体験スコアはMin-Max正規化と仮の重みを使った参考値であり、外れ値の影響を受けやすいです。そのため、このスコアはカードの優劣を決めるものではなく、追加で確認したいカードを見つけるための参考値として扱います。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    元ファイル: docs/PROCESS.md
+  </footer>
+</body>
+</html>

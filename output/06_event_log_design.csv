@@ -1,0 +1,8 @@
+イベント名,記録タイミング,主な項目,このログで作る指標,なぜ必要か,優先度
+session_start,ゲームを起動し、プレイ可能な状態になったとき,"user_id, session_id, timestamp, platform, app_version","D1継続率, D7継続率",同じユーザーが翌日や7日後にも遊んだかを見るため。継続率は楽しさに近い重要な手がかり。,必須
+run_start,ランを開始したとき,"user_id, session_id, run_id, character, ascension_level, timestamp",ラン後再挑戦率,ラン終了後にすぐ次のランを始めたかを見るため。負けてももう一度試したい気持ちの手がかり。,必須
+run_end,死亡、勝利、放棄などでランが終わったとき,"user_id, run_id, end_reason, floor_reached, victory, playtime, current_hp, max_hp, gold","ラン後再挑戦率, 敗北後再挑戦率, 有利サレンダー率",死亡・勝利・サレンダーを分けるため。有利そうな状況でサレンダーした場合は、退屈・面倒・不満の候補として見る。,必須
+card_reward_shown,カード報酬が提示されたとき,"user_id, run_id, floor, offered_cards, card_rarities",提示時採用率,カードが選ばれなかった回数も含めて、提示されたときに選びたいと思われたかを見るため。,必須
+card_reward_selected,カード報酬でカードを選ぶ、またはスキップしたとき,"user_id, run_id, floor, selected_card, skipped, card_rarity","提示時採用率, レアカード取得後再挑戦率",どのカードを選んだかを、その後のラン終了や再挑戦とつなげるため。,必須
+retry_after_run,ラン終了後、一定時間内に次のランを始めたとき,"user_id, previous_run_id, new_run_id, interval_seconds","ラン後再挑戦率, 敗北後再挑戦率, レアカード取得後再挑戦率",D1継続率より短い単位で、もう一度遊びたい気持ちを測るため。,必須
+short_feedback,ラン終了後、ごく低頻度で任意表示,"user_id, run_id, rating, selected_reason",主観満足度,うれしかったかを行動ログだけで直接測るのは難しいため、任意の短い回答で補助する。,余裕があれば

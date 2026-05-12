@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slay the Spire カード魅力分析</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <div class="brand">Slay the Spire カード魅力分析</div>
+      <div class="nav-links">
+        <a href="index.html">概要</a>
+        <a href="process.html">方針の変化</a>
+        <a href="分析の流れ.html">分析の流れ</a>
+        <a href="output/04_rare_card_quadrant.md">出力Markdown</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="kicker">公開プレイデータから、強さではない価値を見る</p>
+        <h1>カードゲーム「Slay the Spire」のプレイデータから「カードの魅力」を考える</h1>
+        <p class="lead">
+          最初は、公開データからプレイヤーの「楽しさ」を測れないかを考えました。
+          しかし継続率や主観満足度は見えなかったため、カード報酬で「何が提示され、何が選ばれ、そのランがどう終わったか」に注目し、カードの魅力を考える分析に切り替えました。
+        </p>
+      </div>
+      <aside class="hero-panel">
+        <div class="stat-grid">
+          <div class="stat">
+            <strong>1,101</strong>
+            <span>通常プレイ</span>
+          </div>
+          <div class="stat">
+            <strong>18</strong>
+            <span>Silent レアカード</span>
+          </div>
+          <div class="stat">
+            <strong>2軸</strong>
+            <span>期待と結果</span>
+          </div>
+        </div>
+        <p class="caption">対象: THE_SILENT のレアカード分析。全キャラクター分析へ広げる前の試作です。</p>
+      </aside>
+    </section>
+
+    <section class="section">
+      <h2>問いの変化</h2>
+      <div class="flow">
+        <article class="card">
+          <div class="flow-num">1</div>
+          <h3>最初の問い</h3>
+          <p>公開プレイデータを使って、プレイヤーがゲームを楽しんでいるかを判断できないか。</p>
+        </article>
+        <article class="card">
+          <div class="flow-num">2</div>
+          <h3>分かった限界</h3>
+          <p>ユーザー単位の継続率、ラン後再挑戦、主観満足度は公開データだけでは見えませんでした。</p>
+        </article>
+        <article class="card">
+          <div class="flow-num">3</div>
+          <h3>修正した問い</h3>
+          <p>カード報酬で何が選ばれたかなら見える。そこからカードの魅力を考えられないか。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="grid-2">
+        <div>
+          <h2>分析の考え方</h2>
+          <p class="section-intro">
+            カード報酬で提示されたときに選ばれた割合を、プレイヤーがカードに抱いた「期待」の代理指標として扱いました。
+            勝率や平均到達階層は、そのカードを含むランの「結果」の代理指標として見ます。
+          </p>
+        </div>
+        <div class="card">
+          <dl class="definition-list">
+            <div class="definition-row">
+              <dt>期待</dt>
+              <dd>提示時採用率。カード報酬で提示されたとき、どれくらい選ばれたか。</dd>
+            </div>
+            <div class="definition-row">
+              <dt>結果</dt>
+              <dd>勝率・平均到達階層。そのカードを含むランがどう終わったか。</dd>
+            </div>
+            <div class="definition-row">
+              <dt>ズレ</dt>
+              <dd>カードの魅力や改善候補を考える手がかり。</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>全体像: レアカード4象限</h2>
+      <p class="section-intro">
+        横軸に提示時採用率、縦軸に勝率を置き、THE_SILENT のレアカードを4つの領域に分けました。
+        これはカードの優劣を決めるランキングではなく、追加で見たいカードを探すための地図です。
+      </p>
+      <figure class="image-frame">
+        <img src="assets/images/charts/04_rare_card_quadrant.png" alt="THE_SILENTのレアカードを提示時採用率と勝率で分類した4象限グラフ" loading="lazy">
+        <figcaption class="caption">output/04_rare_card_quadrant.png</figcaption>
+      </figure>
+    </section>
+
+    <section class="section">
+      <h2>読み取りの例</h2>
+      <div class="grid-2">
+        <article class="card example-card">
+          <img src="assets/images/cards/死霊化.png" alt="死霊化のカード画像" loading="lazy">
+          <div>
+            <span class="pill">結果は良いが選ばれにくい候補</span>
+            <h3>死霊化</h3>
+            <p>
+              そのカードを含むランの結果は良い一方で、提示時採用率は低めに見えました。
+              強さや魅力が提示時点では伝わりにくいカード候補として読めます。
+            </p>
+            <div class="metric-line">
+              <div class="metric"><span>提示時採用率</span><div class="bar bad"><span style="width: 15%"></span></div><strong>0.15</strong></div>
+              <div class="metric"><span>勝率</span><div class="bar good"><span style="width: 33%"></span></div><strong>0.33</strong></div>
+              <div class="metric"><span>平均到達階層</span><div class="bar good"><span style="width: 73%"></span></div><strong>41.8</strong></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card example-card">
+          <img src="assets/images/cards/死体爆破.png" alt="死体爆破のカード画像" loading="lazy">
+          <div>
+            <span class="pill">選ばれやすいが結果は伸びにくい候補</span>
+            <h3>死体爆破</h3>
+            <p>
+              提示時採用率は高く、プレイヤーに選ばれやすいカードとして見えました。
+              一方で勝率は上位ではなく、期待と結果のズレを見る材料になります。
+            </p>
+            <div class="metric-line">
+              <div class="metric"><span>提示時採用率</span><div class="bar warn"><span style="width: 67%"></span></div><strong>0.67</strong></div>
+              <div class="metric"><span>勝率</span><div class="bar bad"><span style="width: 17%"></span></div><strong>0.17</strong></div>
+              <div class="metric"><span>平均到達階層</span><div class="bar good"><span style="width: 65%"></span></div><strong>37.0</strong></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>代表カードの比較</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>カード</th>
+              <th>分類</th>
+              <th>提示時採用率</th>
+              <th>勝率</th>
+              <th>平均到達階層</th>
+              <th>読み取り</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>アドレナリン<br><span class="muted">Adrenaline</span></td>
+              <td>選ばれやすく結果も良い</td>
+              <td>0.75</td>
+              <td>0.30</td>
+              <td>37.7</td>
+              <td>期待と結果の両方が高く、カード体験として分かりやすく成功している候補。</td>
+            </tr>
+            <tr>
+              <td>残像<br><span class="muted">After Image</span></td>
+              <td>選ばれやすく結果も良い</td>
+              <td>0.61</td>
+              <td>0.29</td>
+              <td>38.2</td>
+              <td>選ばれやすさと結果のバランスが良い候補。</td>
+            </tr>
+            <tr>
+              <td>死霊化<br><span class="muted">Wraith Form</span></td>
+              <td>結果は良いが選ばれにくい</td>
+              <td>0.15</td>
+              <td>0.33</td>
+              <td>41.8</td>
+              <td>結果は良いが、提示時点での魅力が伝わりにくい可能性。</td>
+            </tr>
+            <tr>
+              <td>死体爆破<br><span class="muted">Corpse Explosion</span></td>
+              <td>選ばれやすいが結果は伸びにくい</td>
+              <td>0.67</td>
+              <td>0.17</td>
+              <td>37.0</td>
+              <td>選びたくなる魅力はあるが、結果には条件や扱い方が影響していそう。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="grid-2">
+        <div>
+          <h2>この分析の限界</h2>
+          <p>
+            この分析では、カードを取ったから結果が良くなったのか、結果が良いランだからそのカードを取れたのかは分かりません。
+            また、最終デッキに入っていたカードを見ているため、カード取得後にどれだけ進んだかも十分に分けられていません。
+          </p>
+        </div>
+        <div class="card">
+          <h3>断定しない読み方</h3>
+          <p>
+            「このカードは強い」「このカードは楽しい」とは言わず、公開データから見える範囲で、カードの魅力や改善候補を考えるための探索的な分析として扱います。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>実サービスなら追加で集めたいデータ</h2>
+      <p class="section-intro">
+        採用担当がデータ分析職とは限らない前提で、ログ名よりも「何が分かるようになるか」を中心に整理します。
+      </p>
+      <div class="grid-3">
+        <div class="card compact"><h3>翌日や7日後にも遊んだか</h3><p>楽しさや納得感が継続に表れたかを見る。</p></div>
+        <div class="card compact"><h3>ゲーム終了後にもう一度始めたか</h3><p>負けても再挑戦したくなる体験だったかを見る。</p></div>
+        <div class="card compact"><h3>どのカードが提示されたか</h3><p>選ばれなかったカードも含めて、提示時の魅力を測る。</p></div>
+        <div class="card compact"><h3>何を選んだか、スキップしたか</h3><p>提示時採用率を正しく計算する。</p></div>
+        <div class="card compact"><h3>勝利・死亡・サレンダーの違い</h3><p>終了理由によって体験の意味が変わる。</p></div>
+        <div class="card compact"><h3>短い主観フィードバック</h3><p>行動ログでは見えない満足度を補う。</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>主な成果物</h2>
+      <div class="inline-list">
+        <a class="pill" href="notebooks/01_data_overview.ipynb">01_data_overview.ipynb</a>
+        <a class="pill" href="notebooks/02_basic_metrics.ipynb">02_basic_metrics.ipynb</a>
+        <a class="pill" href="notebooks/03_rare_card_analysis.ipynb">03_rare_card_analysis.ipynb</a>
+        <a class="pill" href="notebooks/04_rare_card_quadrant.ipynb">04_rare_card_quadrant.ipynb</a>
+        <a class="pill" href="notebooks/05_rare_card_experience_score.ipynb">05_rare_card_experience_score.ipynb</a>
+        <a class="pill" href="notebooks/06_data_collection_plan.ipynb">06_data_collection_plan.ipynb</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    元ファイル: README.md / docs/PROCESS.md / docs/分析の流れ.md。静的HTMLとして閲覧できます。
+  </footer>
+</body>
+</html>
